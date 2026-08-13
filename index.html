@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <!-- 移动端 viewport，禁止缩放，适配 H5 展示 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <!-- 微信/QQ 等浏览器内核兼容 -->
+  <meta name="format-detection" content="telephone=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>扫曼装 · 展示</title>
+  <style>
+    /* ===== 全局重置：消除默认 margin，黑底，移动端友好 ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      background: #000;
+      color: #fff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      /* 横向不滚动，仅纵向滚动 */
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ===== 容器：移动端宽度优先，桌面端居中限宽 ===== */
+    .container {
+      width: 100%;
+      max-width: 480px;     /* 手机宽度上限，桌面访问时居中显示 */
+      margin: 0 auto;
+    }
+
+    /* ===== 视频区：顶部，宽度自适应，原生控制条 ===== */
+    .section-video {
+      width: 100%;
+      background: #000;
+    }
+    .section-video video {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;   /* 保持比例不变形 */
+      background: #000;
+    }
+
+    /* ===== 图片区：顺序排列，自适应宽度 ===== */
+    .section-images {
+      width: 100%;
+    }
+    .section-images img {
+      display: block;
+      width: 100%;
+      height: auto;
+      /* 避免图片底部出现几像素间隙 */
+      vertical-align: top;
+    }
+
+    /* ===== 底部留白，避免最后一张图紧贴屏幕底 ===== */
+    .footer {
+      height: 40px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- 1. 视频：置顶 -->
+    <section class="section-video">
+      <!--
+        controls: 显示原生播放控制条
+        playsinline: iOS 微信内联播放（不全屏）
+        webkit-playsinline: 兼容旧 iOS
+        preload="metadata": 只预加载元信息，省流量
+      -->
+      <video
+        src="assets/shipin.mp4"
+        controls
+        playsinline
+        webkit-playsinline
+        preload="metadata"
+        poster="">
+      您的浏览器不支持视频播放，请使用微信或手机浏览器打开。
+      </video>
+    </section>
+
+    <!-- 2. 图片：tu1 在前，tu2 在后 -->
+    <section class="section-images">
+      <img src="assets/tu1.webp" alt="图片1">
+      <img src="assets/tu2.webp" alt="图片2">
+    </section>
+
+    <div class="footer"></div>
+  </div>
+</body>
+</html>
